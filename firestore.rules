@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isSuperAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'super_admin'
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.status == 'active';
+    }
+    function memberData() {
+      return get(/databases/$(database)/documents/members/$(request.auth.uid)).data;
+    }
+    function isApprovedMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && memberData().status == 'approved';
+    }
+    function hasFinanceRole() {
+      return isSuperAdmin() || (isApprovedMember()
+        && memberData().role in ['chief_treasurer', 'responsible', 'assistant_treasurer']);
+    }
+
+    // Admin records are provisioned manually in Firebase Console; clients cannot edit them.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Applicants can create only their own pending member profile.
+    match /members/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.role == 'member'
+        && request.resource.data.keys().hasOnly(['uid','name','phone','email','status','role','createdAt']);
+      allow read: if signedIn() && (request.auth.uid == uid || isSuperAdmin());
+      allow update, delete: if isSuperAdmin();
+    }
+
+    // Members see aggregate totals only. Finance officers can access detailed transactions.
+    match /publicStats/{docId} {
+      allow read: if isApprovedMember() || isSuperAdmin();
+      allow write: if isSuperAdmin();
+    }
+    match /transactions/{id} {
+      allow read, create: if hasFinanceRole();
+      allow update, delete: if isSuperAdmin();
+    }
+    match /installments/{id} {
+      allow read, write: if hasFinanceRole();
+    }
+    match /loans/{id} {
+      allow read: if isSuperAdmin() || (isApprovedMember()
+        && resource.data.memberUid == request.auth.uid) || hasFinanceRole();
+      allow create, update, delete: if hasFinanceRole();
+    }
+    match /products/{id} {
+      allow read: if isApprovedMember() || isSuperAdmin();
+      allow write: if hasFinanceRole();
+    }
+    // Default deny for every collection not explicitly listed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

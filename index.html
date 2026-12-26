@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145c42"><title>আত-তাহসিন ফাউন্ডেশন</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><div class="mark">আ</div><div><b>আত-তাহসিন ফাউন্ডেশন</b><small>মানবসেবা • ঐক্য • উন্নয়ন</small></div></div><button id="logout" class="secondary hidden">লগআউট</button></header>
+<main>
+<section id="authView" class="panel">
+<h1>সদস্য প্রবেশ</h1><p class="muted">নতুন সদস্য হলে নিবন্ধন করুন। আবেদন অনুমোদনের পর প্রবেশ করতে পারবেন।</p>
+<div class="tabs"><button id="showLogin" class="active">লগইন</button><button id="showRegister">নিবন্ধন</button></div>
+<form id="loginForm"><label>ইমেইল<input id="loginEmail" type="email" required autocomplete="username"></label><label>পাসওয়ার্ড<input id="loginPassword" type="password" required autocomplete="current-password"></label><button class="primary">লগইন</button></form>
+<form id="registerForm" class="hidden"><label>পূর্ণ নাম<input id="regName" required maxlength="100"></label><label>মোবাইল নম্বর<input id="regPhone" required maxlength="20"></label><label>ইমেইল<input id="regEmail" type="email" required autocomplete="email"></label><label>পাসওয়ার্ড<input id="regPassword" type="password" minlength="8" required autocomplete="new-password"></label><p class="notice">নিরাপত্তার কারণে এই প্রাথমিক সংস্করণে NID নম্বর বা NID ছবি অনলাইনে জমা নেওয়া হচ্ছে না। প্রয়োজন হলে আলাদা সুরক্ষিত ব্যবস্থা যোগ করতে হবে।</p><button class="primary">অনুমোদনের জন্য আবেদন</button></form>
+<div id="authMessage" role="status"></div>
+</section>
+<section id="appView" class="hidden">
+<div class="welcome"><div><h1 id="hello">স্বাগতম</h1><p id="memberStatus" class="muted"></p></div><span id="roleBadge" class="badge"></span></div>
+<div class="stats"><article><small>মোট আয়</small><strong id="income">—</strong></article><article><small>মোট ব্যয়</small><strong id="expense">—</strong></article><article><small>বর্তমান তহবিল</small><strong id="balance">—</strong></article></div>
+<section id="adminPanel" class="panel hidden"><h2>প্রশাসনিক নিয়ন্ত্রণ</h2><p class="muted">নতুন সদস্যদের আবেদন যাচাই করুন।</p><div id="pendingList">লোড হচ্ছে…</div></section>
+<section id="financePanel" class="panel hidden"><h2>লেনদেন যোগ করুন</h2><form id="transactionForm"><label>ধরন<select id="txType"><option value="income">আয়</option><option value="expense">ব্যয়</option></select></label><label>খাত<select id="txCategory"><option>মাসিক চাঁদা</option><option>এককালীন চাঁদা</option><option>পণ্য বিক্রি</option><option>মাসিক কিস্তি</option><option>অনুদান</option><option>অন্যান্য</option></select></label><label>পরিমাণ (টাকা)<input id="txAmount" type="number" min="1" step="0.01" required></label><label>বিবরণ<input id="txNote" maxlength="250"></label><button class="primary">লেনদেন সংরক্ষণ</button></form></section>
+<section class="panel"><h2>গুরুত্বপূর্ণ তথ্য</h2><p>সদস্যদের ব্যক্তিগত হিসাব ও পরিচয়-সংক্রান্ত তথ্য অনুমোদিত কর্মকর্তাদের জন্য সীমাবদ্ধ। এই সংস্করণে শুধু সামগ্রিক তহবিল দেখানো হয়।</p></section>
+</section>
+</main><footer>আত-তাহসিন ফাউন্ডেশন • নিরাপদ সদস্য ব্যবস্থাপনা</footer>
+<script type="module" src="app.js"></script>
+</body></html>

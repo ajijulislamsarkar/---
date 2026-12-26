@@ -1,0 +1,9 @@
+{
+  "name": "আত-তাহসিন ফাউন্ডেশন",
+  "short_name": "আত-তাহসিন",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f4",
+  "theme_color": "#145c42",
+  "lang": "bn"
+}
